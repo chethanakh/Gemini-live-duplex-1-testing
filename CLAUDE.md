@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Test bed for Google's `gemini-live-duplex-1` (full-duplex voice/video model, released 2026-12-16) as a voice-controlled live agent over **WebRTC**. The repo is at the skeleton stage: `index.js` is empty, and no architecture has been committed yet.
+Test bed for Google's `gemini-live-duplex-1` (full-duplex voice/video model, released 2026-12-16) as a voice-controlled live agent over **WebRTC**.
 
 ## Code style
 
@@ -15,13 +15,22 @@ Test bed for Google's `gemini-live-duplex-1` (full-duplex voice/video model, rel
 
 ## Commands
 
-- `npm run dev` runs `index.js` under nodemon. `npm start` runs it with plain node.
-- No build, lint or test tooling exists yet.
-- Node 22 is in use, so built-in `fetch` and `--env-file` are available.
+- `npm run dev` runs the server with `node --watch`; `npm start` runs it without watching. Both load `.env` through `--env-file`.
+- The app is served at `http://$HOST:$PORT` (default `localhost:3000`).
+- There are no dependencies, build step, linter or tests. To check syntax: `node --check <file>`.
+- Env vars are listed in `example.env`. Copy it to `.env`, which is gitignored. Only `GEMINI_API_KEY` is required.
 
-**Known bug:** both scripts put `--env-file .env` *after* `index.js`, so Node passes it to the script as an argument and `.env` is never loaded. The correct form is `node --env-file=.env index.js`. With nodemon, use `nodemon --exec "node --env-file=.env" index.js`. `dotenv` is installed but unnecessary once this is fixed.
+## Architecture
 
-Env: `.env` (gitignored) holds `GEMINI_API_KEY`. `example.env` is the template and is currently empty.
+This is ESM using only the Node 22 standard library, with no framework.
+
+- `src/` is the server. `router.js` maps `"METHOD /path"` to a handler; anything unmatched is served from `public/` as a static file.
+  - The only API route, `POST /api/session` (`session.js`), creates an interaction and mints an auth token through the REST calls in `gemini.js`. It returns `{ interactionId, authToken }`.
+  - The interaction settings (model, voice, system prompt) live in `config.js`.
+- `public/js/` is the browser client, as plain ES modules with no bundler.
+  - `rtc.js` makes the WebRTC connection directly to Gemini. The browser sends its offer to `:webrtc` without trickle ICE: it waits for candidate gathering to finish first.
+  - `main.js` owns the call state and an event-type → handler map for messages on the data channel.
+- To add a server-side feature, add an entry to `routes`. To react to a new Gemini event, add an entry to `handlers` in `main.js`.
 
 ## Gemini Live Duplex 1: facts that drive the design
 
