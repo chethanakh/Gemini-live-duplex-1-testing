@@ -1,0 +1,25 @@
+{
+  "name": "gemini-live-duplex-1-testing",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/chethanakh/Gemini-live-duplex-1-testing#readme",
+  "bugs": {
+    "url": "https://github.com/chethanakh/Gemini-live-duplex-1-testing/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chethanakh/Gemini-live-duplex-1-testing.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon index.js --env-file .env",
+    "start": "node index.js --env-file .env"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "nodemon": "^3.1.14"
+  }
+}
