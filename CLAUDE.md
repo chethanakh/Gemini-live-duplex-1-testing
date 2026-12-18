@@ -6,6 +6,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Test bed for Google's `gemini-live-duplex-1` (full-duplex voice/video model, released 2026-12-16) as a voice-controlled live agent over **WebRTC**. The repo is at the skeleton stage: `index.js` is empty, and no architecture has been committed yet.
 
+## Code style
+
+- No code comments.
+- Keep code as simple as possible.
+- DRY: extract shared logic instead of repeating it.
+- Modular: small single-purpose modules.
+
 ## Commands
 
 - `npm run dev` runs `index.js` under nodemon. `npm start` runs it with plain node.
